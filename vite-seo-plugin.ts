@@ -55,6 +55,17 @@ export default function seoPlugin(): Plugin {
         else this.emitFile({ type: "asset", fileName: `${e.path.slice(1)}/index.html`, source: html });
       }
 
+      // 404.html: Cloudflare serves it with a real 404 status for unknown URLs.
+      // The React app renders its NotFound page (noindex) for the unknown path.
+      this.emitFile({
+        type: "asset",
+        fileName: "404.html",
+        source: withHead(base, "Page Not Found", "This page could not be found.", "/404", "website").replace(
+          /<meta name="robots" content="[^"]*"/,
+          '<meta name="robots" content="noindex, nofollow"',
+        ),
+      });
+
       const urls = entries
         .filter((e) => e.index)
         .map(
