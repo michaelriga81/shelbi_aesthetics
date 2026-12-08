@@ -2,6 +2,44 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Check, CreditCard, X, ChevronRight } from "lucide-react";
 
+const foreverFresh = {
+  initialFee: 199,
+  common: [
+    { label: "4 Tox a Year", text: "Every 90 days, 64 units upper face", note: "Choose Daxxify or Jeuveau" },
+    { label: "Extra Areas", text: "10% off each area after", note: "Cannot be banked" },
+    { label: "Skin Care", text: "10% off" },
+    { label: "Quarterly", text: "Nano Laser Peel or ClearSilk", note: "Use it or lose it" },
+  ],
+  tiers: [
+    {
+      tier: "Gold",
+      price: 199,
+      extra: [
+        { label: "Laser Hair Removal", text: "6-treatment series, 1 area", note: "Lips, sideburns or chin" },
+        { label: "Annually", text: "1 SkinPen with 1 Elastic Lab booster" },
+      ],
+    },
+    {
+      tier: "Elite",
+      price: 250,
+      extra: [
+        {
+          label: "Laser Hair Removal",
+          text: "12-treatment series, choose one:",
+          note: "2 small areas, 6 each (lips, sideburns, chin) | 1 large area (underarms or bikini)",
+        },
+        { label: "Annually", text: "1 BBL or Moxi", note: "Redeemable after 6 months of membership" },
+        { label: "SkinPen", text: "2 treatments with Crystal Rose" },
+      ],
+    },
+  ],
+};
+
+const flat = (t: (typeof foreverFresh.tiers)[number]) =>
+  [...foreverFresh.common, ...t.extra].map(
+    (p) => `${p.label}: ${p.text}${p.note ? ` (${p.note})` : ""}`,
+  );
+
 const memberships = [
   {
     name: "Give Me Everything",
@@ -18,36 +56,16 @@ const memberships = [
     ]
   },
   {
-    name: "Gold Membership",
-    price: "159.00",
-    details: [
-      "Special Pricing: $7.50/Unit Daxxify | $4.50/Unit Dysport | $9.50/Unit Jeuveau",
-      "5% Off Services, Treatments, & Packages (Excludes: HydraFacials)",
-      "5% Off All Products",
-      "$50 Complimentary Birthday Credit to Your Account",
-      "Free Customized Treatment Plan by TSR Provider",
-      "Free Visia Skin Analysis + Consultation by TSR Provider",
-      "Exclusive VIP Specials & Events",
-      "Priority Booking"
-    ]
+    name: "Forever Fresh Club: Gold",
+    price: "199.00",
+    fee: foreverFresh.initialFee,
+    details: flat(foreverFresh.tiers[0]),
   },
   {
-    name: "Elite MemberShip",
-    price: "259.00",
-    details: [
-      "Special Pricing: $7/Unit Daxxify | $4/Unit Dysport | $9/Unit Jeuveau",
-      "10% Off Services, Treatments, & Packages",
-      "10% Off All Products",
-      "HydraFacials: $150 Signature | $200 Deluxe | $250 Platinum",
-      "$50 Off Syringe of Filler",
-      "$50 Complimentary Birthday Credit to Your Account",
-      "ClearSilk Complimentary Birthday Treatment",
-      "Free diVaTyte Package with Any diVa Package Purchase",
-      "Free Customized Treatment Plan by TSR Provider",
-      "Free Visia Skin Analysis + Consultation by TSR Provider",
-      "Exclusive VIP Specials & Events",
-      "Priority Booking"
-    ]
+    name: "Forever Fresh Club: Elite",
+    price: "250.00",
+    fee: foreverFresh.initialFee,
+    details: flat(foreverFresh.tiers[1]),
   },
   {
     name: "The Wellness Base",
@@ -110,7 +128,9 @@ export default function Membership() {
                 <span className="text-charcoal/60 ml-1">/Month</span>
               </div>
               
-              <p className="text-xs text-charcoal/50 mb-6">Additional charges may apply</p>
+              <p className="text-xs text-charcoal/50 mb-6">
+                {"fee" in membership ? `+ $${membership.fee} initial fee` : "Additional charges may apply"}
+              </p>
               
               <button 
                 onClick={() => setSelectedMembership(membership)}
@@ -133,7 +153,7 @@ export default function Membership() {
           ))}
         </div>
 
-        {/* Inner Circle */}
+        {/* Forever Fresh Club */}
         <motion.section
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -142,18 +162,14 @@ export default function Membership() {
           className="mt-20 max-w-5xl mx-auto"
         >
           <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-serif text-charcoal mb-3">The Inner Circle</h2>
+            <h2 className="text-3xl md:text-4xl font-serif text-charcoal mb-3">Forever Fresh Club</h2>
             <div className="h-px w-16 bg-gold mx-auto mb-4"></div>
-            <p className="font-serif text-xl text-charcoal mb-3">Exclusive beauty. Elevated perks. VIP access.</p>
             <p className="text-charcoal/70 text-sm md:text-base max-w-2xl mx-auto">
-              For a limited time, join the Shelbi Aesthetics membership family and enjoy exclusive gifts and a little extra VIP treatment.
+              Membership tiers with Tox, skin care savings and laser perks. Both tiers have a ${foreverFresh.initialFee} initial fee.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[
-              { tier: "Gold", perks: ["Join with a 6-month commitment and receive a complimentary Exoblanc PDRN Spray"] },
-              { tier: "Elite", perks: ["Join with a 6-month commitment and receive a complimentary Exoblanc PDRN Spray + Exoblanc Refine Peel"] },
-            ].map((t, i) => (
+            {foreverFresh.tiers.map((t, i) => (
               <motion.div
                 key={t.tier}
                 initial={{ opacity: 0, y: 20 }}
@@ -163,23 +179,26 @@ export default function Membership() {
                 whileHover={{ y: -6 }}
                 className="rounded-2xl border border-gold/40 bg-sand/30 p-8 hover:shadow-xl transition-shadow duration-300"
               >
-                <p className="text-xs tracking-[0.25em] uppercase text-gold mb-2">6-Month Commitment</p>
-                <h3 className="text-2xl font-serif text-charcoal mb-5">{t.tier} Membership</h3>
+                <p className="text-xs tracking-[0.25em] uppercase text-gold mb-2">+ ${foreverFresh.initialFee} initial fee</p>
+                <h3 className="text-2xl font-serif text-charcoal mb-1">{t.tier}</h3>
+                <p className="mb-5">
+                  <span className="text-3xl font-bold text-charcoal">${t.price}</span>
+                  <span className="text-charcoal/60 ml-1">/Month</span>
+                </p>
+                <p className="text-xs font-bold tracking-widest uppercase text-charcoal/70 mb-3">Membership Perks</p>
                 <ul className="space-y-3">
-                  {t.perks.map((perk) => (
-                    <li key={perk} className="flex items-start gap-3 text-sm text-charcoal/80">
+                  {[...foreverFresh.common, ...t.extra].map((perk) => (
+                    <li key={perk.label} className="flex items-start gap-3 text-sm text-charcoal/80">
                       <Check className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-                      <span>{perk}</span>
+                      <span>
+                        <span className="font-bold">{perk.label}:</span> {perk.text}
+                        {perk.note && <span className="block text-xs text-charcoal/60">{perk.note}</span>}
+                      </span>
                     </li>
                   ))}
                 </ul>
               </motion.div>
             ))}
-          </div>
-          <div className="text-center mt-8 text-sm text-charcoal/80 space-y-2">
-            <p>Both memberships include an exclusive invitation to our Members-Only VIP Evening at The Salt Ranch.</p>
-            <p className="italic">An intimate evening of champagne, beauty, appreciation, and a few special surprises.</p>
-            <p className="text-xs text-charcoal/60 pt-2">Limited-time enrollment special. Six-month membership commitment required.</p>
           </div>
         </motion.section>
 
@@ -227,6 +246,9 @@ export default function Membership() {
                 <span className="text-3xl font-bold text-gold">${selectedMembership.price}</span>
                 <span className="text-charcoal/60 ml-1">/Month</span>
               </div>
+              {"fee" in selectedMembership && (
+                <p className="text-xs tracking-widest uppercase text-charcoal/60 -mt-4 mb-6">+ ${selectedMembership.fee} initial fee</p>
+              )}
 
               <div className="space-y-4">
                 <h4 className="font-bold text-sm uppercase tracking-wider text-charcoal/70">What's Included</h4>
