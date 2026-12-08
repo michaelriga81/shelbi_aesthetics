@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Check, Sparkles } from "lucide-react";
+import { Check, Gift, Sparkles } from "lucide-react";
 
 const BOOKING_URL = "https://shelbiaesthetics.myaestheticrecord.com/online-booking";
 
@@ -12,34 +12,12 @@ const glowIncludes = [
   "$50 credit toward your next treatment of $400 or more",
 ];
 
-const packages = [
-  {
-    name: "The Collagen Collective",
-    price: 4850,
-    value: 6000,
-    includes: [
-      "1 Density treatment",
-      "2 Sculptra",
-      "Full Exoblanc skincare",
-      "3 SkinPen with Elastic Lab booster",
-    ],
-  },
-  {
-    name: "The Age Edit",
-    price: 1800,
-    value: 2300,
-    includes: ["100 units of Tox", "1 RF microneedling with PN Pro"],
-  },
-  {
-    name: "The Complexion Correction",
-    price: 1400,
-    value: 1750,
-    includes: [
-      "BBL/Moxi with Whitebloom",
-      "Colorscience sunscreen",
-      "4-piece skincare: Exoblanc cleanser, toner, boosting cream & Hydropeptide Luma Pro C",
-    ],
-  },
+const laserSpecials = [
+  { name: "BBL / Nano Laser Peel", price: 850, note: "Face & Neck" },
+  { name: "BBL / Halo", price: 1650, note: "Add neck +$500" },
+  { name: "Tribrid", price: 1900, note: "Add neck +$500" },
+  { name: "Density", price: 2200, note: "Face & Neck" },
+  { name: "Full Facial Balancing", price: 3800 },
 ];
 
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
@@ -57,7 +35,7 @@ export default function Specials({ asPageHeading = false }: { asPageHeading?: bo
             transition={{ duration: 0.6 }}
             className="text-4xl md:text-5xl font-serif mb-4"
           >
-            November Specials
+            December Specials
           </Heading>
           <motion.div
             initial={{ opacity: 0, width: 0 }}
@@ -73,7 +51,7 @@ export default function Specials({ asPageHeading = false }: { asPageHeading?: bo
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-white/70 max-w-2xl mx-auto text-sm md:text-base"
           >
-            Take advantage of our exclusive offers this month to enhance your natural beauty and rejuvenate your skin.
+            Treat your skin this season with our December laser specials, and take home a free Exoblanc skincare piece.
           </motion.p>
         </div>
 
@@ -124,45 +102,56 @@ export default function Specials({ asPageHeading = false }: { asPageHeading?: bo
           </div>
         </motion.div>
 
-        {/* November packages */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {packages.map((pkg, i) => (
-            <motion.div
-              key={pkg.name}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.12 * i }}
-              whileHover={{ y: -8 }}
-              className="rounded-2xl border border-white/10 bg-white/5 hover:border-pink/60 hover:shadow-2xl transition-colors duration-300 p-8 text-center flex flex-col"
-            >
-              <h3 className="font-serif text-2xl mb-6">{pkg.name}</h3>
-              <p className="font-serif text-5xl text-pink mb-2">{usd(pkg.price)}</p>
-              <p className="text-white/60 text-sm mb-1">
-                <span className="line-through">{usd(pkg.value)}</span> value
-              </p>
-              <p className="text-gold text-xs tracking-widest uppercase mb-6">
-                Save {usd(pkg.value - pkg.price)}
-              </p>
-              <ul className="space-y-3 text-left mb-8">
-                {pkg.includes.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-white/85">
-                    <Check className="w-4 h-4 text-pink shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-auto inline-block px-6 py-3 border border-white/70 text-white text-xs tracking-widest uppercase hover:bg-white hover:text-charcoal transition-colors duration-300"
+        {/* December laser specials */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="max-w-3xl mx-auto rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12"
+        >
+          <p className="text-pink text-xs tracking-[0.25em] uppercase text-center mb-8">December Laser Specials</p>
+          <ul className="divide-y divide-white/10">
+            {laserSpecials.map((item, i) => (
+              <motion.li
+                key={item.name}
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 * i }}
+                className="flex items-baseline justify-between gap-6 py-5"
               >
-                Book a Consultation
-              </a>
-            </motion.div>
-          ))}
-        </div>
+                <div>
+                  <h3 className="font-serif text-xl md:text-2xl">{item.name}</h3>
+                  {item.note && <p className="text-white/60 text-sm mt-1">{item.note}</p>}
+                </div>
+                <p className="font-serif text-3xl md:text-4xl text-pink shrink-0">{usd(item.price)}</p>
+              </motion.li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex items-center gap-4 rounded-2xl border border-gold/50 bg-gold/10 p-5">
+            <Gift className="w-8 h-8 text-gold shrink-0" />
+            <div>
+              <p className="font-semibold">FREE Exoblanc skincare</p>
+              <p className="text-white/80 text-sm">One select piece with any laser special</p>
+            </div>
+          </div>
+
+          <div className="mt-8 text-center">
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-shimmer inline-block px-8 py-4 bg-white text-charcoal font-semibold text-sm tracking-widest uppercase hover:bg-pink hover:text-white transition-colors duration-300"
+            >
+              Book Your Appointment
+            </a>
+            <p className="text-white/70 text-sm mt-4">
+              Or call <a href="tel:+12817573250" className="text-pink hover:underline">281-757-3250</a>
+            </p>
+          </div>
+        </motion.div>
 
         <p className="text-center text-white/50 text-xs mt-10">
           Offers cannot be combined with any other promotions, discounts, or special offers.
