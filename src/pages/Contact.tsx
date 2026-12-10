@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { MapPin, Phone, Mail, Clock, AlertCircle, Printer } from "lucide-react";
 
@@ -146,6 +147,38 @@ export default function Contact() {
                 />
               </div>
               
+              {/* SMS consent (A2P 10DLC): both optional and unchecked by default */}
+              <div className="space-y-4">
+                <label htmlFor="smsTransactional" className="flex items-start gap-3 text-xs text-charcoal/70 leading-relaxed cursor-pointer">
+                  <input
+                    type="checkbox"
+                    id="smsTransactional"
+                    name="SMS Transactional Opt-In"
+                    value="Yes"
+                    className="mt-0.5 h-4 w-4 shrink-0 rounded border-charcoal/30 accent-gold"
+                  />
+                  <span>
+                    By checking this box, I consent to receive transactional messages related to my account, orders, or services I have requested. These messages may include appointment reminders, order confirmations, and account notifications. Message frequency may vary. Message &amp; data rates may apply. Reply HELP for help or STOP to opt out.
+                  </span>
+                </label>
+                <label htmlFor="smsMarketing" className="flex items-start gap-3 text-xs text-charcoal/70 leading-relaxed cursor-pointer">
+                  <input
+                    type="checkbox"
+                    id="smsMarketing"
+                    name="SMS Marketing Opt-In"
+                    value="Yes"
+                    className="mt-0.5 h-4 w-4 shrink-0 rounded border-charcoal/30 accent-gold"
+                  />
+                  <span>
+                    By checking this box, I consent to receive marketing and promotional messages, including special offers, discounts, and product updates. Message frequency may vary. Message &amp; data rates may apply. Reply HELP for help or STOP to opt out.
+                  </span>
+                </label>
+                <p className="text-xs text-charcoal/60">
+                  See our <Link to="/terms-of-service#mobile-terms" className="underline hover:text-gold">Mobile Terms of Service</Link> and{" "}
+                  <Link to="/privacy-policy" className="underline hover:text-gold">Privacy Policy</Link>.
+                </p>
+              </div>
+
               <div className="space-y-2">
                 <label htmlFor="message" className="text-sm font-medium text-charcoal">Message</label>
                 <textarea 
