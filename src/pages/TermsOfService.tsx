@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 
 export default function TermsOfService() {
@@ -67,6 +68,31 @@ export default function TermsOfService() {
                 <br />
                 Phone: (281) 757-3250
               </p>
+            </section>
+
+            <section id="mobile-terms" className="scroll-mt-32 pt-4 border-t border-charcoal/10">
+              <h2 className="text-2xl font-serif text-charcoal mb-4">Mobile Terms of Service</h2>
+              <ol className="space-y-4 list-decimal pl-6">
+                <li>
+                  Messages related to your account, orders, services, appointment reminders, marketing and promotional messages may be received. Frequency may vary.
+                </li>
+                <li>
+                  You can cancel the SMS service at any time by texting "STOP." After you send "STOP," we will confirm your unsubscribe via SMS. After this, you will no longer receive messages from us. If you would like to opt back in, you may sign up again as you did previously.
+                </li>
+                <li>
+                  If you are experiencing issues with the messaging program, reply with the keyword "HELP" for assistance, or contact us directly at{" "}
+                  <a href="mailto:Shelbi@ShelbiAestheticsWellness.com" className="underline hover:text-gold">Shelbi@ShelbiAestheticsWellness.com</a>{" "}
+                  or <a href="tel:+12817573250" className="underline hover:text-gold">(281) 757-3250</a>.
+                </li>
+                <li>Carriers are not liable for delayed or undelivered messages.</li>
+                <li>
+                  Message and data rates may apply for any messages sent to you from us and from you to us. Message frequency may vary. For questions about your text or data plan, please contact your wireless provider.
+                </li>
+                <li>
+                  If you have questions regarding privacy, please review our{" "}
+                  <Link to="/privacy-policy" className="underline hover:text-gold">Privacy Policy</Link>.
+                </li>
+              </ol>
             </section>
           </div>
         </motion.div>
