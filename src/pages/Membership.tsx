@@ -49,13 +49,6 @@ const memberships = [
     ]
   },
   {
-    name: "Good Skin Club- Pink Tier",
-    price: "150.00",
-    details: [
-      "Contact us for full details on this membership tier."
-    ]
-  },
-  {
     name: "Forever Fresh Club: Gold",
     price: "199.00",
     fee: foreverFresh.initialFee,
@@ -67,20 +60,6 @@ const memberships = [
     fee: foreverFresh.initialFee,
     details: flat(foreverFresh.tiers[1]),
   },
-  {
-    name: "The Wellness Base",
-    price: "149.00",
-    details: [
-      "Contact us for full details on this membership tier."
-    ]
-  },
-  {
-    name: "Beauty+Biohacking",
-    price: "325.00",
-    details: [
-      "Contact us for full details on this membership tier."
-    ]
-  }
 ];
 
 export default function Membership() {

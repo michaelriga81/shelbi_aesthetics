@@ -38,9 +38,9 @@ export default function AboutUs() {
             >
               <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-sm">
                 <img
-                  src="https://storage.googleapis.com/clients-ai-studio/Shelbi%20Aesthetics/304C2C4D-2078-4749-879A-EBA7D98530D3.PNG"
+                  src="/shelbi-turner.webp"
                   alt="Shelbi Turner, MSN, NP-C, FNP"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                   referrerPolicy="no-referrer"
                 />
               </div>
