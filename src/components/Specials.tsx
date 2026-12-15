@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 import { Check, Gift, Sparkles } from "lucide-react";
 
 const BOOKING_URL = "https://shelbiaesthetics.myaestheticrecord.com/online-booking";
@@ -100,6 +101,37 @@ export default function Specials({ asPageHeading = false }: { asPageHeading?: bo
               ))}
             </ul>
           </div>
+        </motion.div>
+
+        {/* Christmas gift card special */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="max-w-4xl mx-auto mb-12 rounded-3xl border border-gold/60 bg-white/5 p-8 md:p-10 text-center"
+        >
+          <p className="text-gold text-xs tracking-[0.25em] uppercase mb-3">Merry Christmas</p>
+          <h3 className="font-serif text-3xl md:text-4xl mb-6">Christmas Gift Card Special</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+            {[
+              { buy: 350, friend: 50 },
+              { buy: 450, friend: 75 },
+            ].map((o) => (
+              <div key={o.buy} className="rounded-2xl border border-white/15 p-6">
+                <p className="text-white/70 text-sm">Buy a <span className="font-serif text-3xl text-white align-middle">{usd(o.buy)}</span> gift card</p>
+                <p className="text-gold my-1">+</p>
+                <p className="font-serif text-2xl text-pink">{usd(o.friend)} gift card for a friend</p>
+                <p className="text-gold text-xs tracking-widest uppercase mt-2">On us</p>
+              </div>
+            ))}
+          </div>
+          <Link
+            to="/shop/gift-cards"
+            className="inline-block px-8 py-4 border border-white/70 text-white text-xs tracking-widest uppercase hover:bg-white hover:text-charcoal transition-colors duration-300"
+          >
+            See Gift Cards
+          </Link>
         </motion.div>
 
         {/* December laser specials */}
